@@ -1,0 +1,45 @@
+{
+  "name": "control-panel",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Локальная панель управления проектами: запуск, остановка, ресурсы и логи",
+  "scripts": {
+    "start": "node server/index.js",
+    "dev:server": "node --watch server/index.js",
+    "dev:web": "vite",
+    "build": "tsc --noEmit && vite build",
+    "dev": "concurrently -k \"npm:dev:server\" \"npm:dev:web\"",
+    "icon": "node scripts/make-icon.mjs",
+    "shortcut": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/create-shortcut.ps1",
+    "autostart": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/install-autostart.ps1",
+    "autostart:remove": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/remove-autostart.ps1",
+    "widget": "electron widget/main.cjs",
+    "widget:autostart": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/install-widget-autostart.ps1",
+    "widget:autostart:remove": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/remove-widget-autostart.ps1"
+  },
+  "dependencies": {
+    "express": "^5.1.0",
+    "nodemailer": "^11.4.1",
+    "qrcode": "^1.5.4"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.1.11",
+    "@types/node": "^24.0.0",
+    "@types/react": "^19.1.8",
+    "@types/react-dom": "^19.1.6",
+    "@vitejs/plugin-react": "^4.6.0",
+    "concurrently": "^9.2.0",
+    "electron": "^45.8.3",
+    "koffi": "^3.6.0",
+    "lucide-react": "^0.525.0",
+    "react": "^19.1.8",
+    "react-dom": "^19.1.8",
+    "tailwindcss": "^4.1.11",
+    "typescript": "^5.8.3",
+    "vite": "^7.0.0"
+  },
+  "allowScripts": {
+    "koffi@3.6.0": true
+  }
+}
